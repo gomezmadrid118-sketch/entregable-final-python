@@ -1,3 +1,5 @@
+"""Vistas HTTP de la API bancaria."""
+
 from rest_framework import mixins, status, viewsets
 from rest_framework.response import Response
 from rest_framework.views import APIView
@@ -17,6 +19,7 @@ class TransferenciaBancariaAPIView(APIView):
     """
 
     def post(self, request):
+        # Valida la entrada antes de ejecutar las reglas del core bancario.
         entrada = TransferenciaEntradaSerializer(data=request.data)
         entrada.is_valid(raise_exception=True)
         transferencia = ejecutar_transferencia(**entrada.validated_data)

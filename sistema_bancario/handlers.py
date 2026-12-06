@@ -11,6 +11,7 @@ from .exceptions import CoreBancarioException
 
 
 def manejador_excepciones(exc, context):
+    # DRF crea la respuesta HTTP; el manejador solo identifica errores del dominio.
     response = exception_handler(exc, context)   # comportamiento estándar de DRF
     if response is not None and isinstance(exc, CoreBancarioException):
         response.data['code'] = exc.get_codes()

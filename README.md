@@ -112,7 +112,7 @@ Orden en que se revisan las reglas: cuentas distintas, cuentas existentes, fraud
 - La lógica de negocio no depende de HTTP, así que es más fácil de probar y de reutilizar.
 - Los clientes distinguen el error por `code`, sin leer el texto.
 
-Más detalle y guía para la sustentación en `SUSTENTACION.md`.
+Esta sección resume la explicación técnica y la guía para sustentar el proyecto. Las excepciones siguen un flujo común y polimórfico desde el servicio hasta el manejador global de DRF.
 
 ## Instalación y ejecución
 
@@ -136,7 +136,7 @@ Para ejecutar las pruebas del proyecto:
 python manage.py test
 ```
 
-Hay 22 pruebas. Cubren:
+Hay 15 pruebas. Cubren:
 
 - **Transferencia válida:** actualiza ambos saldos y crea el registro en el historial. También el caso límite de transferir justo el tope o todo el saldo.
 - **Transferencias inválidas:** fondos insuficientes (422), alerta de fraude por dispositivo o por cuenta marcada (403), límite superado (400), misma cuenta (400), cuenta inexistente (400), monto inválido (400) y datos faltantes (400).

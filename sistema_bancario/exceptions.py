@@ -5,7 +5,7 @@ from rest_framework.exceptions import APIException
 
 
 class CoreBancarioException(APIException):
-    """Error general del dominio bancario."""
+    """Base para los errores propios del dominio bancario."""
 
     status_code = status.HTTP_400_BAD_REQUEST
     default_detail = "Error general en la transacción bancaria."

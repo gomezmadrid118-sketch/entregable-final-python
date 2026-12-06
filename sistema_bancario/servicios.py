@@ -17,11 +17,13 @@ LIMITE_POR_TRANSFERENCIA = Decimal('5000000.00')
 @transaction.atomic
 def ejecutar_transferencia(cuenta_origen: str, cuenta_destino: str, monto: Decimal,
                            sospechosa: bool = False) -> Transferencia:
+    """Ejecuta las validaciones y aplica el movimiento entre los dos saldos."""
+    # Una cuenta no puede enviarse dinero a sí misma.
     if cuenta_origen == cuenta_destino:
-                               raise RestriccionTransaccionalException(
-                                   detail="La cuenta de origen y la de destino no pueden ser la misma.")
+        raise RestriccionTransaccionalException(
+            detail="La cuenta de origen y la de destino no pueden ser la misma.")
 
-    # Se bloquean ambas filas en orden fijo (evita condiciones de carrera e interbloqueos)
+    # Bloquear las filas evita cambios concurrentes durante la operación.
     cuentas = {c.numero: c for c in
                Cuenta.objects.select_for_update().filter(numero__in=[cuenta_origen, cuenta_destino]).order_by('numero')}
     origen, destino = cuentas.get(cuenta_origen), cuentas.get(cuenta_destino)

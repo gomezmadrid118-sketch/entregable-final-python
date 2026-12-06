@@ -1,3 +1,5 @@
+"""Pruebas funcionales de transferencias y excepciones bancarias."""
+
 from decimal import Decimal
 
 from django.test import SimpleTestCase
@@ -12,11 +14,15 @@ URL = '/api/sistema_bancario/transferencias/'
 
 
 class TransferenciaAPITests(APITestCase):
+    """Comprueba transferencias válidas, rechazos y reglas de seguridad."""
+
     def setUp(self):
+        # Crea una cuenta con fondos suficientes y otra cuenta de destino.
         self.a = Cuenta.objects.create(numero='111', titular='Ana', saldo=Decimal('50000.00'))
         self.b = Cuenta.objects.create(numero='222', titular='Beto', saldo=Decimal('1000.00'))
 
     def transferir(self, **extra):
+        # Genera una petición estándar y permite modificar algún dato del caso.
         datos = {'cuenta_origen': '111', 'cuenta_destino': '222', 'monto': '10000'}
         datos.update(extra)
         return self.client.post(URL, datos)
@@ -92,6 +98,8 @@ class TransferenciaAPITests(APITestCase):
 
 
 class JerarquiaExcepcionesTests(SimpleTestCase):
+    """Verifica la herencia y los códigos HTTP de la taxonomía de errores."""
+
     def test_herencia(self):
         self.assertTrue(issubclass(FondosInsuficientesException, CoreBancarioException))
         self.assertTrue(issubclass(AlertaFraudeException, CoreBancarioException))

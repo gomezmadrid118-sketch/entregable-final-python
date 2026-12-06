@@ -1,3 +1,5 @@
+"""Validación y conversión de datos de cuentas y transferencias."""
+
 from decimal import Decimal
 
 from rest_framework import serializers
@@ -6,6 +8,8 @@ from .models import Cuenta, Transferencia
 
 
 class CuentaSerializer(serializers.ModelSerializer):
+    """Convierte registros de Cuenta entre Python y JSON."""
+
     class Meta:
         model = Cuenta
         fields = ['id', 'numero', 'titular', 'saldo', 'alerta_fraude']
@@ -17,6 +21,8 @@ class CuentaSerializer(serializers.ModelSerializer):
 
 
 class TransferenciaEntradaSerializer(serializers.Serializer):
+    """Define y valida los datos que recibe una petición de transferencia."""
+
     cuenta_origen = serializers.CharField(max_length=20)
     cuenta_destino = serializers.CharField(max_length=20)
     monto = serializers.DecimalField(max_digits=14, decimal_places=2, min_value=Decimal('0.01'))
@@ -24,6 +30,8 @@ class TransferenciaEntradaSerializer(serializers.Serializer):
 
 
 class TransferenciaSerializer(serializers.ModelSerializer):
+    """Presenta una transferencia con los números de cuenta legibles."""
+
     cuenta_origen = serializers.CharField(source='origen.numero', read_only=True)
     cuenta_destino = serializers.CharField(source='destino.numero', read_only=True)
 
