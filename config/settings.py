@@ -128,11 +128,24 @@ MAILERS = {
     },
 }
 
+# ---------------------------------------------------------------------------
+# CONFIGURACIÓN DE DJANGO REST FRAMEWORK (parte clave de la Persona 4)
+# ---------------------------------------------------------------------------
+# Este diccionario le dice a DRF cómo debe comportarse en TODA la API.
 REST_FRAMEWORK = {
+    # Permisos: AllowAny = cualquiera puede usar la API (es un proyecto de
+    # práctica, sin login).
     "DEFAULT_PERMISSION_CLASSES": [
         "rest_framework.permissions.AllowAny",
     ],
+    # Lista vacía = no se pide autenticación (usuario/contraseña).
     "DEFAULT_AUTHENTICATION_CLASSES": [],
+    # None = quien no está autenticado no se representa con un usuario "anónimo".
     "UNAUTHENTICATED_USER": None,
+    # >>> LA LÍNEA MÁS IMPORTANTE DE ESTA TAREA <<<
+    # Aquí se REGISTRA el manejador global de excepciones. Es una ruta escrita
+    # como texto: carpeta.archivo.función. DRF la importa y desde ese momento
+    # cada error de la API pasa por manejador_excepciones (handlers.py), que
+    # lo convierte en una respuesta JSON con formato uniforme.
     "EXCEPTION_HANDLER": "sistema_bancario.handlers.manejador_excepciones",
 }

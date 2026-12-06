@@ -18,6 +18,9 @@ from django.contrib import admin
 from django.urls import path, include
 
 urlpatterns = [
+    # Panel de administración de Django.
     path('admin/', admin.site.urls),
+    # Todas las direcciones que empiecen por api/sistema_bancario/ se envían
+    # al archivo urls.py de la app (include = "mira allá las demás rutas").
     path("api/sistema_bancario/", include("sistema_bancario.urls")),
 ]
