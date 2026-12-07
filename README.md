@@ -1,3 +1,12 @@
+# Integrantes
+
+- Harold Andrés Galvis: Lider del grupo, quien se encargó de hacer casi toda la lógica de las excepciones.
+- Nicolás Antonio Arboleda: Quien hizo el diagrama de clases de el funcionamiento de la herencia en las excepciones.
+- Diego Alejandro Tamayo: El encargado de documentar tanto el código como el readme que estás leyendo.
+- Emmanuel Gómez Madrid: El encargado de testear el funcionamiento del proyecto, integrar la parte de cada uno de los miembros anteriores y conectarlo con GitHub.
+
+----
+
 # Sistema Bancario
 
 Proyecto de una API REST para administrar cuentas bancarias y realizar transferencias entre ellas. Está construido con Django y Django REST Framework; aplica reglas de negocio para validar saldos, límites de transferencia y alertas de fraude.
